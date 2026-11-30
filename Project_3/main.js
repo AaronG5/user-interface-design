@@ -23,8 +23,6 @@ const qualificationGroup = document.getElementById("kvalifikacija_group");
 const qualificationInput = document.getElementById("kvalifikacija");
 const institutionGroup = document.getElementById("istaiga_group");
 
-// Institution and graduation year apply to every level, so they appear
-// as soon as any level is selected
 function updateInstitution() {
    const hasLevel = educationSelect.value !== "";
 
@@ -52,8 +50,6 @@ function updateDegreeOptions() {
 
    degreeSelect.selectedIndex = degrees.length === 1 ? 1 : 0;
 
-   // Show the field only when the selected level gives a degree.
-   // A disabled field is skipped by validation and not submitted.
    const hasDegrees = degrees.length > 0;
    degreeGroup.hidden = !hasDegrees;
    degreeSelect.disabled = !hasDegrees;
