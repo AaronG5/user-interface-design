@@ -159,10 +159,36 @@ function maskDateInput(event) {
    input.value = formatDateDigits(digits, !isDeleting);
 }
 
+function filterInput(input, clean) {
+   const before = input.value;
+   const after = clean(before);
+   if (after === before) return;
+
+   const cursor = input.selectionStart ?? before.length;
+   const keptBeforeCursor = clean(before.slice(0, cursor)).length;
+   input.value = after;
+   input.setSelectionRange(keptBeforeCursor, keptBeforeCursor);
+}
+
+function onlyDigits(text) {
+   return text.replace(/\D/g, "");
+}
+
+// The "+" is always kept at the start, only digits can follow it.
+function phoneCharacters(text) {
+   return "+" + onlyDigits(text);
+}
+
+const phoneInput = document.getElementById("telefonas");
+
 document.addEventListener(
    "input",
    (event) => {
       if (event.target === birthDateInput) maskDateInput(event);
+      if (event.target === personalCodeInput)
+         filterInput(event.target, onlyDigits);
+      if (event.target === phoneInput)
+         filterInput(event.target, phoneCharacters);
    },
    true,
 );
