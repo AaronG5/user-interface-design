@@ -1,0 +1,124 @@
+/* Shared by the home screen and the game */
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+:root {
+   --panel: rgba(3, 24, 40, 0.74);
+   --panel-border: rgba(160, 225, 240, 0.25);
+   --text: #eaf6f8;
+   --text-muted: #a9c8d0;
+   --accent: #5fd4e6;
+   --stone-light: #cfc8bd;
+   --stone-dark: #6f6a63;
+   --normal: #2a9db0;
+   --normal-hover: #35b6cb;
+   --hard: #c2643c;
+   --hard-hover: #db774c;
+   --warning: #ffcf70;
+   --radius: 10px;
+}
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+html {
+   font-size: 16px;
+}
+
+body {
+   min-height: 100vh;
+   min-height: 100dvh;
+   color: var(--text);
+   font-family: "Press Start 2P", monospace;
+   line-height: 1.6;
+   background-color: #04263b;
+}
+
+body::before {
+   content: "";
+   position: fixed;
+   inset: 0;
+   z-index: -1;
+   background:
+      linear-gradient(rgba(2, 16, 28, 0.45), rgba(2, 16, 28, 0.2) 45%, rgba(2, 16, 28, 0.6)),
+      url("assets/977357-underwater-wallpaper-3186766429.jpg") center top / cover no-repeat;
+}
+
+.panel {
+   background: var(--panel);
+   border: 2px solid var(--panel-border);
+   border-radius: var(--radius);
+   padding: clamp(1rem, 3vw, 1.75rem);
+   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+   backdrop-filter: blur(4px);
+}
+
+.pixel-art {
+   image-rendering: pixelated;
+   max-width: 100%;
+}
+
+/* Buttons */
+
+.btn {
+   min-height: 48px;
+   padding: 0.9rem 1rem;
+   font: inherit;
+   font-size: clamp(0.65rem, 1.6vw, 0.8rem);
+   line-height: 1.5;
+   color: #fff;
+   border: none;
+   border-radius: 6px;
+   cursor: pointer;
+   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+   transition:
+      transform 0.1s ease,
+      box-shadow 0.1s ease,
+      background-color 0.15s ease;
+}
+
+.btn:active {
+   transform: translateY(3px);
+   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.btn:focus-visible {
+   outline: 3px solid var(--warning);
+   outline-offset: 3px;
+}
+
+.btn-normal {
+   background: var(--normal);
+}
+
+.btn-normal:hover {
+   background: var(--normal-hover);
+}
+
+.btn-hard {
+   background: var(--hard);
+}
+
+.btn-hard:hover {
+   background: var(--hard-hover);
+}
+
+.btn-small {
+   min-height: 40px;
+   padding: 0.6rem 0.8rem;
+   font-size: 0.6rem;
+   background: rgba(255, 255, 255, 0.12);
+   border: 2px solid var(--panel-border);
+   box-shadow: none;
+}
+
+.btn-small:hover {
+   background: rgba(255, 255, 255, 0.22);
+}
+
+.btn-small:active {
+   box-shadow: none;
+}

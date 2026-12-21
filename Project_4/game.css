@@ -1,0 +1,290 @@
+/* Game page */
+
+.game {
+   width: min(1500px, 100%);
+   margin: 0 auto;
+   padding: clamp(0.5rem, 2vw, 1.25rem);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+/* Top bar */
+
+.game-hud {
+   position: sticky;
+   top: clamp(0.4rem, 1.5vw, 0.75rem);
+   z-index: 20;
+   background: rgba(3, 24, 40, 0.9);
+   width: 100%;
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 0.75rem 1.25rem;
+   padding: 0.9rem clamp(0.9rem, 2.5vw, 1.5rem);
+}
+
+.game-title {
+   font-size: clamp(0.8rem, 2vw, 1.1rem);
+   color: var(--stone-light);
+   text-shadow: 2px 2px 0 #2b2824;
+}
+
+.hud-stats {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.5rem clamp(0.9rem, 2.5vw, 1.75rem);
+}
+
+.hud-stat dt {
+   font-size: 0.5rem;
+   color: var(--accent);
+}
+
+.hud-stat dd {
+   font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+   white-space: nowrap;
+}
+
+#hud-name {
+   max-width: 16ch;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+#hud-time {
+   font-variant-numeric: tabular-nums;
+}
+
+body[data-mode="hard"] #hud-mode {
+   color: var(--hard-hover);
+}
+
+.btn-quit:hover {
+   background: var(--hard);
+   border-color: var(--hard);
+}
+
+.game-help {
+   padding: 0.45rem 0.8rem;
+   font-size: clamp(0.5rem, 1.5vw, 0.65rem);
+   line-height: 1.9;
+   text-align: center;
+   color: var(--text-muted);
+   background: rgba(3, 24, 40, 0.7);
+   border-radius: 6px;
+}
+
+/* Board.
+   game.js picks the column count and rock size so the whole board fits on
+   the screen without scrolling, and sets:
+   --cols - how many cards across
+   --px - size of one art pixel
+   --art-w/--art-h - size of the largest rock frame, in art pixels
+   --card-max - how big a rock may get, even on huge screens. */
+
+.game-board {
+   --gap: clamp(2px, 0.6vw, 8px);
+   --card-max: 270px;
+
+   width: calc(var(--cols) * var(--art-w) * var(--px) + (var(--cols) - 1) * var(--gap));
+   max-width: 100%;
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: var(--gap);
+}
+
+.card {
+   position: relative;
+   width: calc(var(--art-w) * var(--px));
+   height: calc(var(--art-h) * var(--px) + 14px);
+   padding: 0;
+   font: inherit;
+   color: inherit;
+   background: none;
+   border: none;
+   border-radius: 8px;
+   cursor: pointer;
+   transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+}
+
+.card:focus-visible {
+   outline: 3px solid var(--warning);
+   outline-offset: 2px;
+}
+
+.card-inner {
+   position: absolute;
+   inset: 0;
+   display: grid;
+   place-items: end center;
+   padding-bottom: 14px;
+}
+
+.card-frame,
+.card-creature {
+   grid-area: 1 / 1;
+   image-rendering: pixelated;
+   pointer-events: none;
+}
+
+.card-frame {
+   z-index: 1;
+   width: calc(var(--w) * var(--px));
+   height: calc(var(--h) * var(--px));
+   visibility: hidden;
+   filter: drop-shadow(0 calc(2 * var(--px)) 0 rgba(0, 0, 0, 0.35));
+   transition: filter 0.15s ease;
+}
+
+.card-frame.is-current {
+   visibility: visible;
+}
+
+.card:hover:not(.is-revealed) .card-frame {
+   animation: rock-shake 1.2s steps(1, end) infinite;
+}
+
+@keyframes rock-shake {
+   0% {
+      transform: translateX(calc(-1 * var(--px)));
+   }
+   8% {
+      transform: translateX(var(--px));
+   }
+   16% {
+      transform: translateX(calc(-1 * var(--px)));
+   }
+   24% {
+      transform: translateX(var(--px));
+   }
+   32%,
+   100% {
+      transform: translateX(0);
+   }
+}
+
+.card-creature {
+   z-index: 2;
+   width: calc(64 * var(--px));
+   height: calc(64 * var(--px));
+   transform: translateY(calc(-6 * var(--px)));
+   opacity: 0;
+   transition: opacity 0.2s ease;
+}
+
+.card.is-revealed .card-creature {
+   opacity: 1;
+}
+
+.card.is-highlighted .card-frame,
+.card.is-highlighted:hover .card-frame {
+   animation: rock-wiggle 0.4s steps(4) 1;
+   filter: drop-shadow(0 0 calc(2 * var(--px)) var(--warning)) brightness(1.15);
+}
+
+@keyframes rock-wiggle {
+   25% {
+      transform: translateX(calc(-2 * var(--px)));
+   }
+   75% {
+      transform: translateX(calc(2 * var(--px)));
+   }
+}
+
+.card.is-matched {
+   opacity: 0;
+   transform: scale(0.85);
+   pointer-events: none;
+   visibility: hidden;
+   transition:
+      opacity 0.35s ease,
+      transform 0.35s ease,
+      visibility 0s linear 0.35s;
+}
+
+.card-pips {
+   position: absolute;
+   bottom: 2px;
+   left: 50%;
+   transform: translateX(-50%);
+   z-index: 3;
+   display: flex;
+   gap: 4px;
+}
+
+.card-pips i {
+   width: 7px;
+   height: 7px;
+   background: var(--accent);
+   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.card-pips i.is-used {
+   background: rgba(255, 255, 255, 0.15);
+}
+
+/* Dialogs (quit and win) */
+
+.dialog {
+   margin: auto;
+   width: min(92vw, 460px);
+   color: var(--text);
+   background: #04233a;
+   text-align: center;
+}
+
+.dialog::backdrop {
+   background: rgba(1, 10, 18, 0.7);
+}
+
+.dialog h2 {
+   font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+   color: var(--stone-light);
+   margin-bottom: 1rem;
+}
+
+.dialog p {
+   font-size: 0.65rem;
+   line-height: 2;
+   color: var(--text-muted);
+}
+
+.dialog .win-rank {
+   margin-top: 0.75rem;
+   color: var(--warning);
+}
+
+.dialog .win-rank:empty {
+   display: none;
+}
+
+.dialog-buttons {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 0.75rem;
+   margin-top: 1.5rem;
+}
+
+.dialog-buttons .btn {
+   flex: 1 1 160px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .card,
+   .card-frame,
+   .card-creature {
+      transition: none;
+   }
+
+   .card.is-highlighted .card-frame,
+   .card:hover:not(.is-revealed) .card-frame {
+      animation: none;
+   }
+}

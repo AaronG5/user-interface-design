@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>River rock frenzy</title>
+      <link rel="stylesheet" href="base.css" />
+      <link rel="stylesheet" href="game.css" />
+   </head>
+
+   <body>
+      <main class="game">
+         <header class="panel game-hud">
+            <h1 class="game-title">River rock frenzy</h1>
+
+            <dl class="hud-stats">
+               <div class="hud-stat">
+                  <dt>Player</dt>
+                  <dd id="hud-name"></dd>
+               </div>
+               <div class="hud-stat">
+                  <dt>Mode</dt>
+                  <dd id="hud-mode"></dd>
+               </div>
+               <div class="hud-stat">
+                  <dt>Pairs</dt>
+                  <dd id="hud-pairs">0/0</dd>
+               </div>
+               <div class="hud-stat">
+                  <dt>Moves</dt>
+                  <dd id="hud-moves">0</dd>
+               </div>
+               <div class="hud-stat">
+                  <dt>Time</dt>
+                  <dd id="hud-time">0:00.0</dd>
+               </div>
+            </dl>
+
+            <button id="quit-btn" type="button" class="btn btn-small btn-quit">Quit</button>
+         </header>
+
+         <p id="game-help" class="game-help"></p>
+
+         <div id="game-board" class="game-board" role="group" aria-label="Rocks"></div>
+      </main>
+
+      <dialog id="quit-dialog" class="panel dialog" aria-labelledby="quit-title">
+         <h2 id="quit-title">Quit this round?</h2>
+         <p>This round will end and it will not go on the leaderboard.</p>
+         <form method="dialog" class="dialog-buttons">
+            <button value="stay" class="btn btn-normal" autofocus>Keep flipping</button>
+            <button value="quit" class="btn btn-hard">Quit round</button>
+         </form>
+      </dialog>
+
+      <dialog id="win-dialog" class="panel dialog" aria-labelledby="win-title">
+         <h2 id="win-title">All pairs found!</h2>
+         <p id="win-summary"></p>
+         <p id="win-rank" class="win-rank"></p>
+         <form method="dialog" class="dialog-buttons">
+            <button value="again" class="btn btn-normal" autofocus>Play again</button>
+            <button value="home" class="btn btn-small">Home screen</button>
+         </form>
+      </dialog>
+
+      <script src="storage.js"></script>
+      <script src="pixel-art.js"></script>
+      <script src="creatures.js"></script>
+      <script src="game.js"></script>
+   </body>
+</html>

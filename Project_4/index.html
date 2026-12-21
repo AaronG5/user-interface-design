@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>River rock frenzy</title>
+      <link rel="stylesheet" href="base.css" />
+      <link rel="stylesheet" href="home.css" />
+   </head>
+
+   <body>
+      <main class="home">
+         <header class="home-header">
+            <h1>River rock frenzy</h1>
+            <p class="tagline">Flip the rocks. Find the pairs.</p>
+         </header>
+
+         <div class="home-grid">
+            <section class="panel start-panel" aria-label="Start a game">
+               <figure class="rock-art">
+                  <img
+                     class="pixel-art"
+                     src="assets/rocks/rock_pile.png"
+                     alt="A pile of river rocks"
+                  />
+               </figure>
+
+               <form id="start-form" class="start-form" novalidate>
+                  <label for="player-name">Your name</label>
+                  <input
+                     id="player-name"
+                     name="player"
+                     type="text"
+                     maxlength="16"
+                     autocomplete="nickname"
+                     spellcheck="false"
+                     placeholder="Pebble"
+                     aria-describedby="name-hint"
+                  />
+                  <p id="name-hint" class="hint" aria-live="polite">
+                     Up to 16 letters, numbers, spaces or - ' . _
+                  </p>
+
+                  <div class="start-buttons">
+                     <div class="mode-option">
+                        <button
+                           type="submit"
+                           name="mode"
+                           value="normal"
+                           class="btn btn-normal"
+                           aria-describedby="desc-normal"
+                        >
+                           Start flipping rocks!
+                        </button>
+                        <p id="desc-normal" class="mode-desc" role="tooltip">
+                           Normal mode. 10 pairs of identical rocks, various creatures!
+                        </p>
+                     </div>
+                     <div class="mode-option">
+                        <button
+                           type="submit"
+                           name="mode"
+                           value="hard"
+                           class="btn btn-hard"
+                           aria-describedby="desc-hard"
+                        >
+                           Start flipping even more rocks!
+                        </button>
+                        <p id="desc-hard" class="mode-desc" role="tooltip">
+                           Hard mode. 10 pairs of identical rocks and rocks can only be flipped
+                           twice before the creature escapes!
+                        </p>
+                     </div>
+                  </div>
+               </form>
+            </section>
+
+            <section class="panel board-panel" aria-labelledby="board-title">
+               <div class="board-head">
+                  <h2 id="board-title">Top 10: Normal</h2>
+                  <button
+                     id="board-toggle"
+                     type="button"
+                     class="btn btn-small"
+                     aria-controls="board-table"
+                  >
+                     Show hard
+                  </button>
+               </div>
+
+               <table id="board-table" class="board">
+                  <thead>
+                     <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Moves</th>
+                        <th scope="col">Time</th>
+                     </tr>
+                  </thead>
+                  <tbody id="board-body"></tbody>
+               </table>
+               <p class="hint board-note">Fewest moves wins. Ties go to the faster time.</p>
+            </section>
+         </div>
+      </main>
+
+      <script src="storage.js"></script>
+      <script src="pixel-art.js"></script>
+      <script src="home.js"></script>
+   </body>
+</html>
