@@ -30,8 +30,6 @@ const CREATURE_FADE_MS = 200;
 const ROCK_ART_WIDTH = Math.max(...ROCK_FRAMES.map((frame) => frame.w));
 const ROCK_ART_HEIGHT = Math.max(...ROCK_FRAMES.map((frame) => frame.h));
 
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
-
 const MATCH_DELAY_MS = 800;
 const MISMATCH_DELAY_MS = 1000;
 
@@ -141,11 +139,11 @@ function createCard(creature, index) {
       pips: [],
       frames,
       frame: 1,
-      animation: 0, // bumped to cancel a running animation
+      animation: 0,
    };
    setFrame(card, 1);
 
-   // Hard mode: one dot per flip left, under the rock
+   // Hard mode
    if (Number.isFinite(settings.maxReveals)) {
       const pips = document.createElement("span");
       pips.className = "card-pips";
@@ -225,7 +223,6 @@ function setFrame(card, number) {
 
 function playFrames(card, target, onFrame = () => {}, startDelay = 0) {
    const id = ++card.animation;
-   const speed = REDUCED_MOTION.matches ? 0 : 1;
    const step = target > card.frame ? 1 : -1;
    for (let number = card.frame + step, i = 0; number !== target + step; number += step, i++) {
       const frame = number;
@@ -235,7 +232,7 @@ function playFrames(card, target, onFrame = () => {}, startDelay = 0) {
             setFrame(card, frame);
             onFrame(frame);
          },
-         (startDelay + i * FRAME_MS) * speed,
+         startDelay + i * FRAME_MS,
       );
    }
 }

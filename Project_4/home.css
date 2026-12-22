@@ -258,10 +258,3 @@ h2 {
       flex: 1;
    }
 }
-
-@media (prefers-reduced-motion: reduce) {
-   .btn,
-   .mode-desc {
-      transition: none;
-   }
-}

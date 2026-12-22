@@ -275,16 +275,3 @@ body[data-mode="hard"] #hud-mode {
 .dialog-buttons .btn {
    flex: 1 1 160px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-   .card,
-   .card-frame,
-   .card-creature {
-      transition: none;
-   }
-
-   .card.is-highlighted .card-frame,
-   .card:hover:not(.is-revealed) .card-frame {
-      animation: none;
-   }
-}
